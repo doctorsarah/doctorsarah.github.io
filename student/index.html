@@ -10,9 +10,98 @@
     <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
-  </head>
-  <body>
-    <div id="root"></div>
+  <!-- Apply saved theme before the page paints (prevents a light→dark flash) -->
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('nokeniad-theme') === 'dark' ? 'dark' : 'light';
+  </script>
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="root"></div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Kenia Dominguez home">
+        <span class="brand-mark">K</span>
+        <span>Kenia Dominguez</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="/">Home</a>
+        <a href="/about.html">About Kenia</a>
+        <a href="/journal.html">Journal</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="toggle-icon"></span>
+        <span class="toggle-label">Dark</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Kenia Dominguez / Greenville, South Carolina</p>
+          <h1 id="hero-title">Curious by nature,<br /><em>purposeful by choice.</em></h1>
+          <p class="hero-description">
+            I am a sophomore at Bob Jones University studying Criminal Justice with a minor in Political Science. This is a small place to share what I am learning, making, and enjoying along the way.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/about.html">Get to know me
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+            <a class="text-link" href="/journal.html">Read the journal <span>↗</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-line"></span>
+            <p>Babysitter, reader, baker,<br />and lifelong learner.<strong>— A few things about Kenia</strong></p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="image-frame">
+            <img src="/fall_picture.jpg" alt="A peaceful lake framed by sunlit autumn trees" />
+            <div class="image-caption"><span>01</span><span>a quiet moment in nature</span></div>
+          </div>
+          <div class="visual-stamp">BASED<br /><strong>SC</strong></div>
+          <span class="visual-dot dot-one"></span>
+          <span class="visual-dot dot-two"></span>
+        </div>
+      </section>
+
+      <section class="feature-strip" aria-label="What you will find here">
+        <article class="feature-card">
+          <span class="feature-number">01</span>
+          <div><h2>Criminal Justice</h2><p>Studying how justice, public service, and thoughtful leadership can shape communities.</p></div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <div><h2>Political Science</h2><p>Exploring the ideas, institutions, and conversations that influence the world around us.</p></div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">03</span>
+          <div><h2>Life outside class</h2><p>Time spent babysitting, baking, working out, reading, and serving at Mount Calvary Baptist Church.</p></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2024 Kenia Dominguez</span>
+      <span class="footer-rule"></span>
+      <span>Learning with purpose</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const btn = document.querySelector('.theme-toggle');
+      const icon = btn.querySelector('.toggle-icon');
+      const label = btn.querySelector('.toggle-label');
+
+      const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" /></svg>';
+      const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.3A8.9 8.9 0 0 1 8.7 3.
     
   </body>
 </html>
